@@ -31,5 +31,28 @@
         return CipherUtils.bytesToHexString(data);
     }
 
+= 事件上报
+== 请求报文
+ {
+ "productKey": "xxxxx",//产品key
+ "deviceName": "xx",//设备名称
+ "signMethod:"hmacsha1",//签名算法
+ "sign":"xxxxxxxx",//签名
+ "timestamp":1524448722000 //时间戳
+ "version": "3",
+ "time": 1524448722000,
+ event:{
+  "name":"on",
+  "params":{
+    "Power": "on",
+    "WF": 23.6
+     }
+  }
+ }
+== 响应报文
+ {
+    "success":true,
+    "errorCode":"XXX",
+    "errorMsg":"XXX"
 
-
+ }
