@@ -1,8 +1,8 @@
 = 开发准备
 由菜鸟的技术小二为用户创建产品，颁发产品秘钥。 即：productKey,productSercet;
 = HTTP标准
-* 预发测试地址：http://http-preshiot.cainiao.com
-* 线上地址：http://http-shiot.cainiao.com
+* 测试URL：http://http-preshiot.cainiao.com
+* 生产URL：http://http-shiot.cainiao.com
 * 数据格式：JSON
 = API
 == 设备注册
