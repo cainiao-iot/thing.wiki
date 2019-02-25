@@ -22,7 +22,8 @@
  }
 
 == 签名代码示例
- public static String encryptHMAC(String signMethod,String content, String key) throws Exception {
+ String hmacStr = String.format("productKey%stimestamp%d", productKey, timestamp);
+ public static String encryptHMAC(String signMethod,String hmacStr, String key) throws Exception {
         SecretKey secretKey = new SecretKeySpec(key.getBytes(UTF8), signMethod);
         Mac mac = Mac.getInstance(secretKey.getAlgorithm());
         mac.init(secretKey);
