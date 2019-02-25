@@ -28,8 +28,8 @@
 
 === 代码示例
  String hmacStr = String.format("productKey%stimestamp%d", productKey, timestamp);
- public static String encryptHMAC(String signMethod,String hmacStr, String key) throws Exception {
-        SecretKey secretKey = new SecretKeySpec(key.getBytes(UTF8), signMethod);
+ public static String encryptHMAC(String signMethod,String hmacStr, String productSecret) throws Exception {
+        SecretKey secretKey = new SecretKeySpec(productSecret.getBytes(UTF8), signMethod);
         Mac mac = Mac.getInstance(secretKey.getAlgorithm());
         mac.init(secretKey);
         byte[] data = mac.doFinal(content.getBytes(UTF8));
