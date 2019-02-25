@@ -1,8 +1,11 @@
 = 开发准备
 由菜鸟的技术小二为用户创建产品，颁发产品秘钥。 即：productKey,productSercet;
-
-= 设备注册
-== 请求报文
+= HTTP标准
+URL：
+数据格式：JSON
+= API
+== 设备注册
+===请求报文
 
  {
  "productKey": "xxxxx",//产品key
@@ -13,7 +16,7 @@
  "timestamp":1524448722000 //时间戳
  }
 
-== 响应报文
+=== 响应报文
  {
     "success":true,
     "errorCode":"XXX",
@@ -21,7 +24,7 @@
     "deviceSecret":"xxxxx"
  }
 
-== 代码示例
+=== 代码示例
  String hmacStr = String.format("productKey%stimestamp%d", productKey, timestamp);
  public static String encryptHMAC(String signMethod,String hmacStr, String key) throws Exception {
         SecretKey secretKey = new SecretKeySpec(key.getBytes(UTF8), signMethod);
@@ -45,8 +48,8 @@
 
         return sb.toString();
     }
-= 事件上报
-== 请求报文
+== 事件上报
+=== 请求报文
  {
  "productKey": "xxxxx",//产品key
  "deviceName": "xx",//设备名称
@@ -62,14 +65,14 @@
      }
   }
  }
-== 响应报文
+=== 响应报文
  {
     "success":true,
     "errorCode":"XXX",
     "errorMsg":"XXX"
 
  }
-==  代码示例
+=== 代码示例
  public static String getSign() throws Exception {
         Map<String, String> params = new HashMap<String, String>();
         params.put("productKey", productKey);
