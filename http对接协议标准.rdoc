@@ -70,14 +70,14 @@
 
  }
 ==  代码示例
- public static String createDeviceSign() throws Exception {
+ public static String getSign() throws Exception {
         Map<String, String> params = new HashMap<String, String>();
         params.put("productKey", productKey);
         params.put("deviceName",deviceName);
         params.put("deviceId","");//mac地址
         params.put("timestamp", timestamp+"");
-        String mySign = sign(params,channelSecret, "hmacsha1");
-        return mySign;
+        String sign = sign(params,deviceSecret, "hmacsha1");
+        return sign;
     }
 
  public static String sign(Map<String, String> params, String deviceSecret,String signMethod) throws Exception {
