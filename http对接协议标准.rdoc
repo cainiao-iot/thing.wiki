@@ -1,0 +1,34 @@
+= 开发准备
+由菜鸟的技术小二为用户创建产品，颁发产品秘钥。 即：productKey,productSercet;
+
+= 设备注册
+== 请求报文
+
+ {
+ "productKey": "xxxxx",//产品key
+ "deviceName": "xx",//设备名称
+ "signMethod:"hmacsha1",//签名算法
+ "sign":"xxxxxxxx",//签名
+ "version":"1",//版本
+ "timestamp":1524448722000 //时间戳
+ }
+
+== 响应报文
+ {
+    "success":true,
+    "errorCode":"XXX",
+    "errorMsg":"XXX",
+    "deviceSecret":"xxxxx"
+ }
+
+== 签名代码示例
+ public static String encryptHMAC(String signMethod,String content, String key) throws Exception {
+        SecretKey secretKey = new SecretKeySpec(key.getBytes(UTF8), signMethod);
+        Mac mac = Mac.getInstance(secretKey.getAlgorithm());
+        mac.init(secretKey);
+        byte[] data = mac.doFinal(content.getBytes(UTF8));
+        return CipherUtils.bytesToHexString(data);
+    }
+
+
+
