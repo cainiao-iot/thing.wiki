@@ -21,7 +21,7 @@
     "deviceSecret":"xxxxx"
  }
 
-== 签名代码示例
+== 代码示例
  String hmacStr = String.format("productKey%stimestamp%d", productKey, timestamp);
  public static String encryptHMAC(String signMethod,String hmacStr, String key) throws Exception {
         SecretKey secretKey = new SecretKeySpec(key.getBytes(UTF8), signMethod);
@@ -56,3 +56,14 @@
     "errorMsg":"XXX"
 
  }
+==  代码示例
+ public static String createDeviceSign(int version,String clientId, String productKey, long timestamp,String 
+ channelId,String channelSecret) throws Exception {
+        Map<String, String> params = new HashMap<String, String>();
+        params.put("productKey", productKey);
+        params.put("deviceName",channelId);
+        params.put("deviceId", clientId);
+        params.put("timestamp", timestamp+"");
+        String mySign = sign(params,channelSecret, "hmacsha1");
+        return mySign;
+    }
