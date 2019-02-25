@@ -70,12 +70,11 @@
 
  }
 ==  代码示例
- public static String createDeviceSign(int version,String clientId, String productKey, long timestamp,String 
- channelId,String channelSecret) throws Exception {
+ public static String createDeviceSign() throws Exception {
         Map<String, String> params = new HashMap<String, String>();
         params.put("productKey", productKey);
-        params.put("deviceName",channelId);
-        params.put("deviceId", clientId);
+        params.put("deviceName",deviceName);
+        params.put("deviceId","");//mac地址
         params.put("timestamp", timestamp+"");
         String mySign = sign(params,channelSecret, "hmacsha1");
         return mySign;
