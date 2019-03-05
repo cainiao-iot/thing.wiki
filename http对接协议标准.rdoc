@@ -50,8 +50,8 @@
 
         return sb.toString();
     }
-== 事件上报
-* POST /iot/thing/eventPost.do
+== 属性上报
+* POST /iot/thing/propertyPost.do
 === 请求报文
  {
     "productKey": "xxxxx",
