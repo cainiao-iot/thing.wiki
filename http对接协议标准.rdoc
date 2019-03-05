@@ -32,7 +32,7 @@
         SecretKey secretKey = new SecretKeySpec(productSecret.getBytes(UTF8), signMethod);
         Mac mac = Mac.getInstance(secretKey.getAlgorithm());
         mac.init(secretKey);
-        byte[] data = mac.doFinal(content.getBytes(UTF8));
+        byte[] data = mac.doFinal(hmacStr.getBytes(UTF8));
         return bytesToHexString(data);
     }
 
