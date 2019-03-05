@@ -54,20 +54,17 @@
 * POST /iot/thing/eventPost.do
 === 请求报文
  {
- "productKey": "xxxxx",//产品key
- "deviceName": "xx",//设备名称
- "signMethod:"hmacsha1",//签名算法
- "sign":"xxxxxxxx",//签名
- "timestamp":1524448722000，//时间戳
- "version": 3,
- event:{
-  "name":"on",
-  "params":{
-    "Power": "on",
-    "WF": 23.6
-     }
-  }
- }
+    "productKey": "xxxxx",
+    "deviceName": "xx",
+    "signMethod": "hmacsha1",
+    "sign": "xxxxxxxx",
+    "timestamp": 1524448722000,
+    "version": 3,
+    "params": {
+        "Power": "on",
+        "WF": 23.6
+    }
+}
 === 响应报文
  {
     "success":true,
