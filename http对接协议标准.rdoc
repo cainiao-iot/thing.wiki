@@ -53,18 +53,34 @@
 == 属性上报
 * POST /iot/thing/propertyPost.do
 === 请求报文
- {
-    "productKey": "xxxxx",
-    "deviceName": "xx",
+{
+    "productKey": "xxx",
+    "deviceName": "xxx",
+    "deviceId": "xxx",
     "signMethod": "hmacsha1",
-    "sign": "xxxxxxxx",
-    "timestamp": 1524448722000,
+    "sign": "xxx",
+    "timestamp": 1551840766175,
     "version": 3,
     "params": {
-        "Power": "on",
-        "WF": 23.6
+        "DeviceName": "xxx",
+        "ModelNumber": "xxx",
+        "FirmwareVersion": "xxx",
+        "SerialNumber": "xxx",
+        "Manufacturer": "xxx",
+        "BatteryPercentage": 80,
+        "GeoLocation": {
+            "Longitude": 30.45,
+            "Latitude": 120.34
+        },
+        "DeviceStatus": 0,
+        "OTAStatus": "xxx",
+        "DeviceProvider": "xxx",
+        "HeartRate": 85,
+        "MoveDirection": "xxx",
+        "DeviceUser": "xxx"
     }
- }
+}
+
 === 响应报文
  {
     "success":true,
