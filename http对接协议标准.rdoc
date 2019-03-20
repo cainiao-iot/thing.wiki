@@ -56,7 +56,6 @@
  {
     "productKey": "xxx",
     "deviceName": "xxx",
-    "deviceId": "xxx",
     "signMethod": "hmacsha1",
     "sign": "xxx",
     "timestamp": 1551840766175,
@@ -93,7 +92,6 @@
         Map<String, String> params = new HashMap<String, String>();
         params.put("productKey", productKey);
         params.put("deviceName",deviceName);
-        params.put("deviceId","");//mac地址
         params.put("timestamp", timestamp+"");
         String sign = sign(params,deviceSecret, "hmacsha1");
         return sign;
